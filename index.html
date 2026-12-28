@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f14">
+<meta name="robots" content="noindex, nofollow">
+<title>Zarvo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{localStorage.getItem("zv_tema")==="claro"&&(document.documentElement.dataset.tema="claro")}catch{}</script>
+<link rel="stylesheet" href="styles.css?v=1.5.1">
+</head>
+<body>
+<div id="abertura">
+<div class="ab-meio">
+<svg class="ab-logo" viewBox="0 0 922 300" role="img" aria-label="Zarvo">
+<defs><clipPath id="ab-l0"><polygon points="295.2,0 459.7,0 409.3,248 244.8,248"/></clipPath><clipPath id="ab-l1"><polygon points="459.7,0 595.2,0 544.8,248 409.3,248"/></clipPath><clipPath id="ab-l2"><polygon points="595.2,0 678.2,0 627.8,248 544.8,248"/></clipPath><clipPath id="ab-l3"><polygon points="678.2,0 802.2,0 751.8,248 627.8,248"/></clipPath><clipPath id="ab-l4"><polygon points="802.2,0 970.2,0 919.8,248 751.8,248"/></clipPath></defs>
+<g class="ab-z"><g transform="translate(4 4) scale(0.38278) translate(-24 -53)">
+<path fill="#F8FAFC" d="M160 53H500L343 211H24Z"/>
+<path fill="#16A34A" d="M541 53H670V162L570 274L490 276C520 236 530 192 528 140C527 112 524 92 519 74Z"/>
+<path fill="#F8FAFC" d="M502 97C516 140 512 190 490 236C483 252 475 266 468 276C390 292 320 336 264 388L215 385Z"/>
+<path fill="#16A34A" d="M270 392C335 332 425 289 557 287L537 312C440 316 365 353 305 405Z"/>
+<path fill="#16A34A" d="M319 411C373 361 440 327 523 325L503 346C440 350 388 383 344 421Z"/>
+<path fill="#16A34A" d="M356 428C398 392 436 369 484 361L461 387C430 399 406 418 383 441Z"/>
+<path fill="#F8FAFC" d="M215 385L394 453C320 524 250 602 180 680H44V577Z"/>
+<path fill="#16A34A" d="M222 383C288 386 346 411 394 449L379 465C332 431 272 408 204 403Z"/>
+<path fill="#15803D" d="M190 420C254 428 315 455 366 486L352 501C300 470 238 445 176 437Z"/>
+<path fill="#15803D" d="M158 454C224 464 280 494 328 527L313 543C264 505 206 476 144 468Z"/>
+<path fill="#15803D" d="M130 485C190 497 240 533 265 575L251 590C226 548 182 511 128 489Z"/>
+<path fill="#16A34A" d="M371 516H685L545 680H212Z"/>
+</g></g>
+<g class="ab-letra"><image href="img/logo-zarvo.png" width="922" height="248" clip-path="url(#ab-l0)"/></g>
+<g class="ab-letra"><image href="img/logo-zarvo.png" width="922" height="248" clip-path="url(#ab-l1)"/></g>
+<g class="ab-letra"><image href="img/logo-zarvo.png" width="922" height="248" clip-path="url(#ab-l2)"/></g>
+<g class="ab-letra"><image href="img/logo-zarvo.png" width="922" height="248" clip-path="url(#ab-l3)"/></g>
+<g class="ab-letra"><image href="img/logo-zarvo.png" width="922" height="248" clip-path="url(#ab-l4)"/></g>
+<g class="ab-cota" fill="none" stroke="#22C55E" stroke-width="3"><path class="ab-linha" d="M6 282H916"/><path class="ab-tique" d="M6 266v32"/><path class="ab-tique" d="M916 266v32"/></g>
+</svg>
+<p class="ab-lema">Gestão, precisão e resultado no agro.</p>
+</div>
+<svg class="ab-sulcos" viewBox="0 0 560 150" aria-hidden="true"><path fill="#16A34A" d="M0 150C140 92 330 38 560 6V42C370 66 210 108 92 150Z"/><path fill="#15803D" d="M136 150C260 104 400 72 560 58V88C430 98 320 122 232 150Z"/><path fill="#22C55E" d="M284 150C372 120 462 106 560 102V126C486 130 424 138 372 150Z"/></svg>
+</div>
+<script>setTimeout(function(){var e=document.getElementById("abertura");e&&e.remove()},7e3);</script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/DrawSVGPlugin.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="anim.js?v=1.5.1"></script>
+<section id="tela-config" class="tela entrada" aria-label="Zarvo" hidden>
+<img class="logo-entrada" src="img/logo-zarvo.png" alt="Zarvo" width="922" height="248">
+<p class="lema">Gestão, precisão e resultado no agro.</p>
+<p class="ajuda">Cole o endereço do app da web do Google Apps Script (termina em <b>/exec</b>). Isso é feito uma vez por aparelho.</p>
+<form id="f-config" novalidate>
+<label for="cfg-url">Endereço da API</label>
+<input id="cfg-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" required>
+<p class="msg" id="msg-config" role="alert"></p>
+<button type="submit" class="btn-y">Testar e salvar</button>
+</form>
+</section>
+<section id="tela-login" class="tela entrada" aria-label="Zarvo" hidden>
+<img class="logo-entrada" src="img/logo-zarvo.png" alt="Zarvo" width="922" height="248">
+<p class="lema">Gestão, precisão e resultado no agro.</p>
+<form id="f-login" novalidate>
+<h1>Acesse sua conta</h1>
+<label for="login-email">E-mail</label>
+<input id="login-email" type="email" inputmode="email" autocomplete="username" required>
+<label for="login-senha">Senha</label>
+<input id="login-senha" type="password" autocomplete="current-password" required>
+<p class="msg" id="msg-login" role="alert"></p>
+<button type="submit" class="btn-y">Entrar</button>
+</form>
+<button type="button" class="btn-conta" id="ir-cadastro">Criar minha conta</button>
+<button type="button" class="link" id="ir-primeiro">Primeiro acesso ou nova senha</button>
+<p class="rodape">Depois de entrar, o app continua conectado neste celular mesmo sem sinal.</p>
+</section>
+<section id="tela-cadastro" class="tela entrada" aria-label="Zarvo" hidden>
+<img class="logo-entrada" src="img/logo-zarvo.png" alt="Zarvo" width="922" height="248">
+<p class="lema">Gestão, precisão e resultado no agro.</p>
+<form id="f-cadastro" novalidate>
+<h1>Criar minha conta</h1>
+<label for="cad-nome">Nome</label>
+<input id="cad-nome" autocomplete="name" maxlength="80" enterkeyhint="next" required>
+<label for="cad-email">E-mail</label>
+<input id="cad-email" type="email" inputmode="email" autocomplete="username" enterkeyhint="next" required>
+<label for="cad-senha">Senha (mínimo 8 caracteres)</label>
+<input id="cad-senha" type="password" autocomplete="new-password" minlength="8" required>
+<p class="msg" id="msg-cadastro" role="alert"></p>
+<button type="submit" class="btn-y">Criar conta e entrar</button>
+</form>
+<button type="button" class="link" id="cad-voltar">Já tenho conta</button>
+</section>
+<section id="tela-primeiro" class="tela entrada" aria-label="Zarvo" hidden>
+<img class="logo-entrada" src="img/logo-zarvo.png" alt="Zarvo" width="922" height="248">
+<p class="lema">Gestão, precisão e resultado no agro.</p>
+<form id="f-primeiro" novalidate>
+<h1>Criar sua senha</h1>
+<p class="ajuda">Para quem o administrador já cadastrou ou liberou uma nova senha.</p>
+<label for="pa-email">E-mail</label>
+<input id="pa-email" type="email" inputmode="email" autocomplete="username" required>
+<label for="pa-senha">Nova senha (mínimo 8 caracteres)</label>
+<input id="pa-senha" type="password" autocomplete="new-password" minlength="8" required>
+<label for="pa-senha2">Repita a senha</label>
+<input id="pa-senha2" type="password" autocomplete="new-password" minlength="8" required>
+<p class="msg" id="msg-primeiro" role="alert"></p>
+<button type="submit" class="btn-y">Criar senha e entrar</button>
+</form>
+<button type="button" class="link" id="voltar-login">Voltar para o login</button>
+</section>
+<section id="tela-inicio" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<img src="img/logo-zarvo.png" alt="Zarvo" class="mini">
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit">
+<div><b id="ola">Olá</b><span id="papel"></span></div>
+<div class="barra-bts"><button type="button" class="sair tema" id="btn-tema"></button><button type="button" class="sair" id="btn-sair">Sair</button></div>
+</div>
+</header>
+<div class="faixa"></div>
+<main class="corpo">
+<div class="cab-lista">
+<h2 id="tit-lista">Meus produtores</h2>
+<span id="n-prod" class="cont"></span>
+</div>
+<input id="busca" type="search" placeholder="Buscar produtor ou município" aria-label="Buscar produtor">
+<div class="filtros">
+<div class="seg" id="filtros" role="group" aria-label="Filtrar produtores"></div>
+</div>
+<p id="aviso-fila" class="aviso" data-aviso-fila hidden></p>
+<ul id="lista" class="lista"></ul>
+<p id="vazio" class="vazio" hidden></p>
+</main>
+<button type="button" class="fab" id="btn-novo">+ Novo produtor</button>
+</section>
+<dialog id="dlg-prod" aria-labelledby="dlg-tit">
+<form id="f-prod" class="form-dlg" novalidate>
+<h2 id="dlg-tit">Novo produtor</h2>
+<label for="p-nome">Nome do produtor</label>
+<input id="p-nome" autocomplete="off" required>
+<label for="p-tel">Telefone / WhatsApp</label>
+<input id="p-tel" type="tel" inputmode="tel" autocomplete="off">
+<label for="p-email">E-mail</label>
+<input id="p-email" type="email" inputmode="email" autocomplete="off">
+<div class="dupla">
+<div><label for="p-mun">Município</label><input id="p-mun" autocomplete="off"></div>
+<div><label for="p-uf">UF</label><input id="p-uf" maxlength="2" autocomplete="off"></div>
+</div>
+<p class="msg" id="msg-prod" role="alert"></p>
+<button type="button" class="link perigo" id="prod-excluir" hidden>Excluir cliente</button>
+<div class="acoes">
+<button type="button" class="btn-s" id="prod-cancelar">Cancelar</button>
+<button type="submit" class="btn-g">Salvar</button>
+</div>
+</form>
+</dialog>
+<section id="tela-produtor" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Produtores</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit">
+<div><b id="pr-nome"></b><span id="pr-sub"></span></div>
+<div class="barra-bts"><button type="button" class="sair pdf" id="pr-relatorio">Relatório</button><button type="button" class="sair" id="pr-editar">Editar</button></div>
+</div>
+</header>
+<div class="faixa"></div>
+<nav class="abas" role="tablist" aria-label="Partes da ficha">
+<button type="button" role="tab" data-aba="dados">Dados</button>
+<button type="button" role="tab" data-aba="visitas">Visitas</button>
+<button type="button" role="tab" data-aba="propriedade">Propriedade</button>
+<button type="button" role="tab" data-aba="perfil">Perfil</button>
+<button type="button" role="tab" data-aba="calib">Calibração</button>
+<button type="button" role="tab" data-aba="solo">Fertilidade</button>
+<button type="button" role="tab" data-aba="galeria">Galeria</button>
+<button type="button" role="tab" data-aba="obs">Obs.</button>
+</nav>
+<main class="corpo">
+<p class="aviso" data-aviso-fila hidden></p>
+<div data-painel="dados" role="tabpanel">
+<dl class="cartao dados" id="pr-dados"></dl>
+<div class="cab-lista"><h2>Fazendas</h2><span id="n-faz" class="cont"></span></div>
+<ul id="lista-faz" class="lista"></ul>
+<p id="vazio-faz" class="vazio pouco" hidden>Nenhuma fazenda cadastrada.</p>
+<button type="button" class="btn-linha" id="btn-faz">+ Adicionar fazenda</button>
+</div>
+<div data-painel="visitas" role="tabpanel" hidden>
+<button type="button" class="btn-y escuro" id="btn-visita">Nova visita</button>
+<div id="vis-abertas"></div>
+<div class="cab-lista" id="vis-cab" hidden><h2>Visitas concluídas</h2><span id="n-vis" class="cont"></span></div>
+<ul id="lista-vis" class="lista"></ul>
+<p id="vazio-vis" class="vazio pouco" hidden>Nenhuma visita ainda. Abra a visita com a lista do que vai fazer: no campo você marca o que fez, e o relatório mostra o que foi feito e o que ficou pendente.</p>
+</div>
+<div data-painel="propriedade" role="tabpanel" hidden>
+<div class="seg" id="prop-fazendas" role="group" aria-label="Fazenda"></div>
+<div id="prop-conteudo"></div>
+<button type="button" class="btn-y escuro" id="btn-shp">Enviar shapefile (.zip)</button>
+<input type="file" id="shp-arquivo" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+<p class="msg" id="msg-prop" role="alert"></p>
+<p class="nota">O .zip pode ter várias camadas: o app mostra as de polígono para você escolher. A projeção vem do .prj (UTM ou graus; SIRGAS 2000, WGS 84, SAD 69 ou Córrego Alegre). Tudo é lido no celular, mesmo sem sinal.</p>
+</div>
+<div data-painel="perfil" role="tabpanel" hidden>
+<div id="perfil-atual"></div>
+<button type="button" class="btn-y escuro" id="btn-avaliar">Fazer a avaliação da 1ª visita</button>
+<div id="perfil-hist"></div>
+</div>
+<div data-painel="calib" role="tabpanel" hidden>
+<div class="cal-btns" id="cal-btns">
+<button type="button" class="btn-y" data-calibrar="piloto">Calibrar piloto</button>
+<button type="button" class="btn-y" data-calibrar="semeadora">Calibrar semeadora</button>
+<button type="button" class="btn-y" data-calibrar="distribuidor">Calibrar distribuidor</button>
+<button type="button" class="btn-y" data-calibrar="pulverizador">Calibrar pulverizador</button>
+<button type="button" class="btn-linha" data-calibrar="passadas">Medir precisão das passadas</button>
+</div>
+<div class="cab-lista"><h2>Máquinas</h2><span id="n-eq" class="cont"></span></div>
+<ul id="lista-eq" class="lista"></ul>
+<p id="vazio-eq" class="vazio pouco" hidden>Nenhuma máquina cadastrada. Cadastre aqui ou direto na calibração; ela fica salva para as próximas visitas.</p>
+<button type="button" class="btn-linha" id="btn-eq">+ Cadastrar máquina</button>
+<div id="cal-hist" class="cal-hist"></div>
+</div>
+<div data-painel="solo" role="tabpanel" id="solo-painel" hidden><p class="vazio pouco">Abrindo…</p></div>
+<div data-painel="galeria" role="tabpanel" hidden>
+<div class="cab-lista"><h2>Galeria</h2><span id="n-gal" class="cont"></span></div>
+<div id="galeria"></div>
+<p id="vazio-gal" class="vazio pouco" hidden>Nenhuma foto ainda. Toque no botão da câmera: a foto aparece aqui e vai para o Drive com data, hora e coordenadas.</p>
+</div>
+<div data-painel="obs" role="tabpanel" hidden>
+<button type="button" class="btn-y escuro" id="btn-obs">Nova observação</button>
+<ul id="lista-obs" class="lista obs"></ul>
+<p id="vazio-obs" class="vazio pouco" hidden>Nenhuma observação ainda. Cada observação guarda o local, o talhão e as fotos.</p>
+</div>
+</main>
+<button type="button" class="fab-foto" id="btn-cam" aria-label="Tirar foto e enviar ao Drive" title="Tirar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+<button type="button" class="cam-msg" id="cam-msg" aria-live="polite" hidden></button>
+<input type="file" id="cam-in" accept="image/*" capture="environment" hidden>
+</section>
+<section id="tela-perfil" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Cancelar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b>Avaliação do perfil</b><span id="pf-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-perfil" class="corpo ficha" novalidate>
+<fieldset>
+<legend><span>1</span> Culturas e frota</legend>
+<p class="dica">Culturas que o produtor planta</p>
+<div class="chips" id="pf-culturas"></div>
+<label for="pf-outras">Outras culturas</label>
+<input id="pf-outras" autocomplete="off" placeholder="Separe por vírgula">
+<p class="dica">Frota (quantidade)</p>
+<div class="grade4" id="pf-frota"></div>
+</fieldset>
+<fieldset>
+<legend><span>2</span> Tecnologia embarcada</legend>
+<p class="dica">Piloto automático</p>
+<div class="opcoes" id="pf-piloto"></div>
+<div id="pf-piloto-det" hidden>
+<div class="dupla2">
+<div><label for="pf-marca">Marca do piloto</label><select id="pf-marca"></select></div>
+<div><label for="pf-sinal">Sinal de correção</label><select id="pf-sinal"></select></div>
+</div>
+</div>
+<p class="dica">O produtor tem…</p>
+<div class="checks" id="pf-tec"></div>
+</fieldset>
+<fieldset>
+<legend><span>3</span> Potencial da propriedade</legend>
+<div id="pf-pot"></div>
+</fieldset>
+<fieldset>
+<legend><span>4</span> Observação</legend>
+<textarea id="pf-obs" rows="4" maxlength="2000" placeholder="O que chamou atenção nesta visita"></textarea>
+</fieldset>
+<div class="placar" aria-live="polite">
+<div class="notas">
+<div><small>Tecnologia</small><b id="pl-tec">0</b><span id="pl-tec-n"></span></div>
+<div><small>Potencial</small><b id="pl-pot">–</b><span id="pl-pot-n"></span></div>
+</div>
+<p class="msg" id="msg-perfil" role="alert"></p>
+<button type="submit" class="btn-g grande">Salvar avaliação</button>
+</div>
+</form>
+</section>
+<section id="tela-shp" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Cancelar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b>Importar talhões</b><span id="shp-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-shp" class="corpo ficha" novalidate>
+<fieldset>
+<legend><span>1</span> Camada e campos</legend>
+<label for="shp-camada">Camada com os talhões</label>
+<select id="shp-camada"></select>
+<div class="dupla2">
+<div><label for="shp-nome">Nome do talhão</label><select id="shp-nome"></select></div>
+<div><label for="shp-cultura">Cultura</label><select id="shp-cultura"></select></div>
+</div>
+<p class="proj" id="shp-proj"></p>
+<div id="shp-utm" hidden>
+<div class="dupla2">
+<div><label for="shp-fuso">Fuso UTM</label><select id="shp-fuso"></select></div>
+<div><label for="shp-datum">Datum</label><select id="shp-datum"></select></div>
+</div>
+<p class="nota">Sem o .prj o app não sabe o fuso. Se o mapa cair no lugar errado, troque o fuso.</p>
+</div>
+</fieldset>
+<fieldset>
+<legend><span>2</span> Conferir no mapa</legend>
+<div class="mapa" id="shp-mapa"></div>
+<p class="resumo" id="shp-resumo"></p>
+<label class="marcar" id="shp-area-faz" hidden><input type="checkbox" id="shp-usar-area"><span id="shp-usar-area-txt"></span></label>
+<ul class="lista talhoes" id="shp-lista"></ul>
+</fieldset>
+<div class="placar">
+<p class="msg" id="msg-shp" role="alert"></p>
+<button type="submit" class="btn-g grande" id="shp-salvar">Salvar talhões</button>
+</div>
+</form>
+</section>
+<section id="tela-cal" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Cancelar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b id="cal-tit">Nova calibração</b><span id="cal-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-cal" class="corpo ficha" novalidate>
+<fieldset id="cal-passo-tipo">
+<legend><span>1</span> O que calibrar</legend>
+<div class="opcoes" id="cal-tipos" role="radiogroup" aria-label="Tipo de calibração"></div>
+</fieldset>
+<fieldset data-com-tipo>
+<legend><span>2</span> Máquina</legend>
+<div class="chips" id="cal-eqs" role="radiogroup" aria-label="Máquina"></div>
+<div id="cal-novo" class="cal-novo" hidden><div id="cal-campos-eq"></div><p class="nota">A máquina fica salva na ficha do produtor para as próximas calibrações.</p></div>
+</fieldset>
+<fieldset data-com-tipo>
+<legend><span>3</span> Medições</legend>
+<p class="nota" id="cal-dica"></p>
+<div id="cal-medicoes"></div>
+</fieldset>
+<fieldset>
+<legend><span>4</span> Foto e observação</legend>
+<div class="fotos-tela" id="cal-fotos"></div>
+<button type="button" class="btn-linha" data-add-foto="cal">+ Foto (obrigatória)</button>
+<input type="file" id="cal-foto-in" accept="image/*" multiple hidden>
+<textarea id="cal-obs" rows="2" maxlength="2000" aria-label="Observação" placeholder="Observação (opcional)"></textarea>
+</fieldset>
+<fieldset>
+<legend><span>5</span> Onde e quando</legend>
+<p class="gps" id="cal-gps" aria-live="polite"></p>
+<div class="dupla2">
+<div><label for="cal-faz">Fazenda</label><select id="cal-faz"></select></div>
+<div><label for="cal-talhao">Talhão</label><select id="cal-talhao"></select></div>
+</div>
+<label for="cal-data">Data</label>
+<input type="date" id="cal-data">
+</fieldset>
+<div class="placar">
+<div class="resultado" id="cal-res" aria-live="polite"></div>
+<p class="msg" id="msg-cal" role="alert"></p>
+<button type="submit" class="btn-g grande">Concluir calibração</button>
+</div>
+</form>
+</section>
+<section id="tela-obs" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Cancelar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b>Nova observação</b><span id="obs-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-obs" class="corpo ficha" novalidate>
+<fieldset>
+<legend><span>1</span> O que você viu</legend>
+<div class="chips" id="obs-cats" role="radiogroup" aria-label="Assunto"></div>
+<label for="obs-texto">Observação</label>
+<textarea id="obs-texto" rows="6" maxlength="5000" placeholder="O que você viu e o que recomendou"></textarea>
+</fieldset>
+<fieldset>
+<legend><span>2</span> Onde</legend>
+<p class="gps" id="obs-gps" aria-live="polite"></p>
+<div class="dupla2">
+<div><label for="obs-faz">Fazenda</label><select id="obs-faz"></select></div>
+<div><label for="obs-talhao">Talhão</label><select id="obs-talhao"></select></div>
+</div>
+</fieldset>
+<fieldset>
+<legend><span>3</span> Fotos</legend>
+<div class="fotos-tela" id="obs-fotos"></div>
+<button type="button" class="btn-linha" data-add-foto="obs">+ Foto</button>
+<input type="file" id="obs-foto-in" accept="image/*" multiple hidden>
+</fieldset>
+<div class="placar">
+<p class="msg" id="msg-obs" role="alert"></p>
+<button type="submit" class="btn-g grande">Salvar observação</button>
+</div>
+</form>
+</section>
+<section id="tela-vis" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Cancelar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b id="vis-tit">Nova visita</b><span id="vis-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-vis" class="corpo ficha" novalidate>
+<fieldset>
+<legend><span>1</span> Quando e onde</legend>
+<div class="dupla2">
+<div><label for="vis-dia">Dia</label><input type="date" id="vis-dia"></div>
+<div><label for="vis-faz">Fazenda</label><select id="vis-faz"></select></div>
+</div>
+<label for="vis-obj">Objetivo da visita</label>
+<textarea id="vis-obj" rows="2" maxlength="1000" placeholder="ex.: acompanhar o plantio da soja"></textarea>
+</fieldset>
+<fieldset>
+<legend><span>2</span> O que vou fazer</legend>
+<p class="dica">Toque nas sugestões ou escreva seus itens. No campo, marque o que foi feito.</p>
+<div class="sugestoes" id="vis-sug"></div>
+<div class="add-item">
+<input id="vis-novo" maxlength="200" placeholder="Outro item da lista" autocomplete="off" aria-label="Novo item da lista">
+<button type="button" class="btn-s" id="vis-add">Adicionar</button>
+</div>
+<p class="vis-prog" id="vis-prog" aria-live="polite"></p>
+<ul class="check-lista edit" id="vis-itens"></ul>
+<p class="vazio pouco" id="vis-vazio">A lista está vazia.</p>
+</fieldset>
+<fieldset>
+<legend><span>3</span> Fotos da visita</legend>
+<p class="dica">Fotos da lavoura, da propriedade ou do que for preciso. Entram no relatório da visita.</p>
+<div id="vis-fotos-salvas"></div>
+<div class="fotos-tela" id="vis-fotos"></div>
+<button type="button" class="btn-linha" data-add-foto="vis">+ Foto</button>
+<input type="file" id="vis-foto-in" accept="image/*" multiple hidden>
+</fieldset>
+<div class="placar">
+<p class="msg" id="msg-vis" role="alert"></p>
+<button type="submit" class="btn-g grande">Salvar visita</button>
+<button type="button" class="btn-s grande" id="vis-concluir">Concluir visita</button>
+<button type="button" class="btn-s grande" id="vis-rel" hidden>Salvar e gerar relatório</button>
+<button type="button" class="link" id="vis-reabrir" hidden>Reabrir a visita</button>
+<button type="button" class="link perigo" id="vis-excluir" hidden>Excluir visita</button>
+</div>
+</form>
+</section>
+<section id="tela-rel" class="tela" hidden>
+<header class="barra">
+<div class="barra-top">
+<button type="button" class="voltar" data-voltar>‹ Voltar</button>
+<span class="rede" data-rede>online</span>
+</div>
+<div class="barra-tit"><div><b>Relatório da visita</b><span id="rel-quem"></span></div></div>
+</header>
+<div class="faixa"></div>
+<form id="f-rel" class="corpo ficha" novalidate>
+<fieldset>
+<legend><span>1</span> Visita e período</legend>
+<div id="rel-vis-caixa"><label for="rel-vis">Visita</label><select id="rel-vis"></select></div>
+<p class="dica">Período dos registros (calibrações, observações e fotos)</p>
+<div class="chips" id="rel-periodos" role="radiogroup" aria-label="Período"></div>
+<div class="dupla2" id="rel-datas" hidden>
+<div><label for="rel-de">De</label><input type="date" id="rel-de"></div>
+<div><label for="rel-ate">Até</label><input type="date" id="rel-ate"></div>
+</div>
+<div id="rel-faz-caixa"><label for="rel-faz">Fazenda</label><select id="rel-faz"></select></div>
+<p class="rel-conta" id="rel-conta" aria-live="polite"></p>
+<p class="nota" id="rel-pend" hidden>Há registros ainda não enviados: eles entram no PDF normalmente.</p>
+</fieldset>
+<fieldset>
+<legend><span>2</span> O que entra</legend>
+<div class="checks" id="rel-partes"></div>
+<div id="rel-safra-caixa" hidden><label for="rel-safra">Safra das culturas</label><select id="rel-safra"></select></div>
+</fieldset>
+<fieldset>
+<legend><span>3</span> Considerações finais</legend>
+<textarea id="rel-texto" rows="5" maxlength="5000" placeholder="Resumo da visita, recomendações e próximos passos"></textarea>
+</fieldset>
+<div class="placar">
+<p class="msg" id="msg-rel" role="alert"></p>
+<button type="submit" class="btn-g grande" id="rel-gerar">Gerar PDF</button>
+</div>
+<div id="rel-ant" hidden>
+<div class="cab-lista"><h2>Relatórios anteriores</h2></div>
+<ul class="lista rels" id="rel-lista"></ul>
+</div>
+</form>
+</section>
+<dialog id="dlg-rel" aria-labelledby="relp-tit">
+<div class="form-dlg">
+<h2 id="relp-tit">Relatório pronto</h2>
+<div class="rel-arq"><b id="relp-nome"></b><small id="relp-info"></small></div>
+<p class="nota" id="relp-drive"></p>
+<div class="acoes col">
+<button type="button" class="btn-g" id="relp-compartilhar">Compartilhar (WhatsApp, e-mail…)</button>
+<a class="btn-s" id="relp-abrir" target="_blank" rel="noopener">Abrir / salvar no celular</a>
+<button type="button" class="btn-s" id="relp-fechar">Fechar</button>
+</div>
+</div>
+</dialog>
+<dialog id="dlg-foto" class="dlg-foto" aria-label="Foto">
+<figure><img id="foto-img" alt="Foto"><figcaption id="foto-leg"></figcaption></figure>
+<p class="msg" id="msg-foto" role="status"></p>
+<button type="button" class="btn-g" id="foto-salvar">Salvar no aparelho</button>
+<div class="acoes">
+<a id="foto-drive" class="btn-s" target="_blank" rel="noopener">Abrir no Drive</a>
+<button type="button" class="btn-s" id="foto-fechar">Fechar</button>
+</div>
+</dialog>
+<dialog id="dlg-cult" aria-labelledby="cult-tit">
+<form id="f-cult" class="form-dlg ficha" novalidate>
+<h2 id="cult-tit"></h2>
+<p class="calv-sub" id="cult-sub"></p>
+<div class="chips" id="cult-lista" role="radiogroup" aria-label="Cultura"></div>
+<label for="cult-outra">Outra</label>
+<input id="cult-outra" maxlength="40" autocomplete="off" placeholder="Ex.: Girassol">
+<label class="cult-todos" id="cult-todos-l"><input type="checkbox" id="cult-todos"><span id="cult-todos-t"></span></label>
+<div class="cult-hist" id="cult-hist"></div>
+<p class="msg" id="msg-cult" role="alert"></p>
+<div class="acoes">
+<button type="button" class="btn-s" id="cult-cancelar">Cancelar</button>
+<button type="submit" class="btn-g">Salvar</button>
+</div>
+<button type="button" class="link perigo" id="cult-tirar" hidden>Tirar a cultura desta safra</button>
+</form>
+</dialog>
+<dialog id="dlg-eq" aria-labelledby="eq-tit">
+<form id="f-eq" class="form-dlg ficha" novalidate>
+<h2 id="eq-tit">Nova máquina</h2>
+<div id="eq-campos"></div>
+<p class="msg" id="msg-eq" role="alert"></p>
+<div class="acoes">
+<button type="button" class="btn-s" id="eq-cancelar">Cancelar</button>
+<button type="submit" class="btn-g">Salvar</button>
+</div>
+<button type="button" class="link perigo" id="eq-remover" hidden>Tirar esta máquina da lista</button>
+</form>
+</dialog>
+<dialog id="dlg-cal" aria-labelledby="calv-tit">
+<div class="form-dlg">
+<h2 id="calv-tit"></h2>
+<p class="calv-sub" id="calv-sub"></p>
+<div id="calv-corpo"></div>
+<div class="acoes"><button type="button" class="btn-s" id="calv-fechar">Fechar</button></div>
+</div>
+</dialog>
+<dialog id="dlg-faz" aria-labelledby="faz-tit">
+<form id="f-faz" class="form-dlg" novalidate>
+<h2 id="faz-tit">Nova fazenda</h2>
+<label for="fz-nome">Nome da fazenda</label>
+<input id="fz-nome" autocomplete="off" required>
+<label for="fz-mun">Município</label>
+<input id="fz-mun" autocomplete="off">
+<div class="dupla2">
+<div><label for="fz-total">Área total (ha)</label><input id="fz-total" inputmode="decimal" autocomplete="off"></div>
+<div><label for="fz-irr">Área irrigada (ha)</label><input id="fz-irr" inputmode="decimal" autocomplete="off"></div>
+</div>
+<p class="msg" id="msg-faz" role="alert"></p>
+<div class="acoes">
+<button type="button" class="btn-s" id="faz-cancelar">Cancelar</button>
+<button type="submit" class="btn-g">Salvar</button>
+</div>
+</form>
+</dialog>
+<div id="sulcos" aria-hidden="true"></div>
+<script src="cota.js?v=1.5.1"></script>
+<script src="campo.js?v=1.5.1"></script>
+<script src="campo-tela.js?v=1.5.1"></script>
+<script src="shp.js?v=1.5.1"></script>
+<script src="pdf.js?v=1.5.1"></script>
+<script src="app.js?v=1.5.1"></script>
+</body>
+</html>
